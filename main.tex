@@ -1,0 +1,841 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+\begin{center}
+    
+\textbf{Analisis Pengaruh Kecepatan Angin dan Lebar Bilah terhadap Gaya
+Hambat pada Bilah Kincir Angin Tipe HAWT}
+
+Favian Dzaki Ardana Irawan, Bintang Mayhendra Susanto
+
+\emph{Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut
+Teknologi Sepuluh Nopember, Surabaya 6011, Indonesia}
+
+\emph{Email :
+\href{mailto:faviandzaki2008@gmail.com}{\nolinkurl{faviandzaki2008@gmail.com}};
+\href{mailto:mayhendrabintang@gmail.com}{\nolinkurl{mayhendrabintang@gmail.com}}}
+\end{center}
+
+\textbf{Abstrak}---Penelitian ini menganalisis pengaruh kecepatan angin dan lebar
+bilah terhadap gaya hambat pada model sederhana satu bilah kincir angin
+sumbu horizontal (Horizontal Axis Wind Turbine/HAWT). Bilah
+direpresentasikan sebagai bidang persegi panjang tetap yang menerima
+aliran tegak lurus, bukan sebagai rotor yang sedang berputar. Variasi
+kecepatan angin ditetapkan sebesar 5, 7, dan 10 m/s, sedangkan lebar
+bilah divariasikan sebesar 8, 10, dan 12 cm. Panjang bilah 0,87 m, massa
+jenis udara 1,225 kg/m³, dan koefisien hambat 1,2 dipertahankan konstan.
+Luas referensi didekati sebagai hasil kali lebar dan panjang bilah,
+kemudian gaya hambat dihitung menggunakan persamaan drag. Perhitungan
+sembilan kombinasi dilakukan dengan Python melalui antarmuka GUI
+Tkinter, sedangkan GNUplot menghasilkan dua grafik hubungan. MATLAB
+digunakan untuk menghitung ulang dan memeriksa konsistensi hasil. Gaya
+hambat minimum sebesar 1,2789 N diperoleh pada kecepatan 5 m/s dan lebar
+8 cm, sedangkan nilai maksimum sebesar 7,6734 N diperoleh pada kecepatan
+10 m/s dan lebar 12 cm. Pada lebar tetap, penggandaan kecepatan dari 5
+menjadi 10 m/s menghasilkan gaya hambat empat kali lebih besar; pada
+kecepatan tetap, peningkatan lebar dari 8 menjadi 12 cm menaikkan gaya
+hambat sebesar 50\%. Hasil menunjukkan hubungan kuadrat terhadap
+kecepatan dan hubungan linear terhadap lebar dalam batas model yang
+digunakan. Model ini merupakan pendekatan gaya hambat bidang satu bilah
+dan bukan simulasi lengkap rotor HAWT yang berputar.
+
+Kata Kunci---HAWT, gaya hambat, kecepatan angin, lebar bilah, Python,
+GNUplot, MATLAB.
+
+\textbf{I. PENDAHULUAN}
+
+Energi angin merupakan salah satu sumber energi terbarukan yang dapat
+dikonversi menjadi energi mekanik melalui rotor turbin. Pada turbin
+angin sumbu horizontal (Horizontal Axis Wind Turbine/HAWT), bilah
+berinteraksi dengan aliran udara dan menghasilkan gaya aerodinamis. Gaya
+tersebut dapat diuraikan menjadi komponen angkat dan hambat. Besarnya
+gaya hambat penting untuk dipahami karena berkaitan dengan beban
+aerodinamis yang bekerja pada bilah dan struktur rotor.
+
+Secara umum, gaya hambat dipengaruhi oleh massa jenis fluida, kuadrat
+kecepatan relatif aliran, luas referensi, serta koefisien hambat.
+Persamaan drag digunakan secara luas untuk memperkirakan gaya pada benda
+yang berada dalam aliran fluida {[}1{]}. Koefisien hambat merangkum
+pengaruh bentuk, orientasi, dan kondisi aliran; nilainya bergantung pada
+geometri dan kondisi pengujian sehingga umumnya ditentukan melalui
+pengukuran atau data karakteristik yang sesuai {[}2{]}. Pada turbin
+angin sebenarnya, analisis bilah lebih kompleks karena kecepatan
+relatif, sudut serang, puntiran, bentuk airfoil, dan distribusi gaya
+berubah sepanjang bilah {[}3{]}.
+
+Penelitian ini menyederhanakan objek menjadi satu bilah dengan lebar
+seragam dan luas referensi berbentuk persegi panjang. Dua variabel bebas
+yang dikaji adalah kecepatan angin 5, 7, dan 10 m/s serta lebar bilah 8,
+10, dan 12 cm. Panjang bilah, massa jenis udara, koefisien hambat, dan
+orientasi bidang referensi dipertahankan. Rancangan tersebut
+menghasilkan sembilan kombinasi perhitungan. Tujuan penelitian adalah
+mengetahui perubahan gaya hambat terhadap masing-masing variabel secara
+terkontrol dan memeriksa konsistensi perhitungan Python dengan
+perhitungan ulang MATLAB.
+
+Kesenjangan kajian dalam paper ini tidak dimaknai sebagai belum adanya
+penelitian aerodinamika bilah turbin. Fokus yang dipilih lebih terbatas,
+yaitu mengisolasi pengaruh kecepatan aliran dan lebar bidang referensi
+terhadap gaya hambat dengan persamaan drag sederhana, sehingga hubungan
+kuadrat terhadap kecepatan dan hubungan linear terhadap lebar dapat
+diperiksa melalui sembilan kombinasi yang terkontrol. Pertanyaan yang
+dijawab adalah: (1) bagaimana perubahan gaya hambat ketika kecepatan
+angin diubah pada lebar tetap; (2) bagaimana perubahan gaya hambat
+ketika lebar bilah diubah pada kecepatan tetap; dan (3) apakah hasil
+Python, MATLAB, dan pemeriksaan substitusi manual konsisten. Kontribusi
+paper dibatasi pada analisis parametrik model sederhana, bukan penetapan
+desain bilah HAWT yang paling baik.
+
+\textbf{II. LANDASAN TEORETIS DAN MODEL FISIKA}
+
+\emph{\textbf{A. Persamaan gaya hambat}}
+
+Gaya hambat merupakan komponen gaya fluida yang arahnya berlawanan
+dengan gerak relatif benda terhadap fluida. Besarnya dapat dihitung
+dengan persamaan drag:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8602}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1066}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\emph{F\textsubscript{D}} = ½ \emph{ρ} \emph{C\textsubscript{D}}
+\emph{A}\textsubscript{ref} \emph{V\textsuperscript{2}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+(1)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+}
+
+dengan \emph{F\textsubscript{D}} adalah gaya hambat (N), ρ massa jenis
+udara (kg/m³), \emph{C\textsubscript{D}} koefisien hambat (tanpa
+satuan), \emph{A}\textsubscript{ref} luas referensi terhadap aliran
+(m²), dan V kecepatan relatif udara terhadap benda (m/s). Persamaan
+tersebut dapat ditulis melalui tekanan dinamis q = ½ρV² sehingga
+\emph{F\textsubscript{D}} = q \emph{C\textsubscript{D}}
+\emph{A}\textsubscript{ref} {[}1{]}.
+
+Secara fisik, suku q = ½ρV² disebut tekanan dinamis. Besaran ini
+menyatakan skala tekanan akibat gerak relatif fluida. Gaya diperoleh
+dengan mengalikan tekanan dinamis dengan koefisien hambat dan luas
+proyeksi terhadap aliran. Dalam model ini arah aliran dianggap tegak
+lurus bidang, sehingga luas proyeksi sama dengan luas persegi panjang
+wL. Persamaan (1) menyatakan besar gaya; arah gaya hambat pada benda
+berlawanan dengan arah gerak relatif benda terhadap udara. Pada
+konfigurasi aliran yang mengenai bidang diam, gaya pada bidang searah
+aliran datang.
+
+\emph{\textbf{B. Pendekatan luas referensi bilah}}
+
+Dalam model ini, bilah didekati sebagai bidang persegi panjang dengan
+lebar seragam w dan panjang radial aktif L. Panjang L ditetapkan
+berdasarkan geometri rotor acuan HAWT yang digunakan dalam rangkaian
+pemodelan, yaitu jari-jari rotor R = 1,00 m dan jari-jari hub
+\emph{r\textsubscript{h}} = 0,13 m. Panjang aktif bilah diukur dari
+batas luar hub sampai ujung rotor. Dengan demikian, L diperoleh dari
+selisih kedua jari-jari tersebut. Geometri ini dipertahankan agar model
+gaya hambat konsisten dengan geometri acuan HAWT; nilainya merupakan
+dimensi model, bukan hasil pengukuran prototipe fisik.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8602}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1066}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\emph{L} = \emph{R} − \emph{r\textsubscript{h}} = 1,00 − 0,13 = 0,87 m
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+(2)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+}
+
+Luas referensi terhadap aliran ditentukan oleh hasil kali lebar bidang
+dan panjang aktif bilah:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8602}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1066}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\emph{A}\textsubscript{ref} = \emph{w} \emph{L}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+(3)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+}
+
+\includegraphics[width=3.05in,height=0.99366in]{./media/image1.png}
+
+Gbr. 1. Skema model bidang satu bilah dengan aliran normal dan luas
+proyeksi \emph{A}\textsubscript{ref} = wL.
+
+Lebar w terlebih dahulu dikonversi dari sentimeter ke meter agar
+konsisten dengan sistem satuan SI. Dengan memasukkan Persamaan (3) ke
+Persamaan (1), diperoleh model perhitungan:
+
+Lebar dalam sentimeter dikonversi dengan \emph{w}\textsubscript{m} =
+\emph{w}\textsubscript{cm}/100. Sebagai contoh, lebar 8 cm menjadi 0,08
+m, sehingga \emph{A}\textsubscript{ref} = (0,08 m)(0,87 m) = 0,0696 m².
+Pemeriksaan dimensi juga konsisten: ρV² memiliki satuan kg/(m·s²) atau
+Pa; setelah dikalikan luas m², hasilnya kg·m/s² atau N. Karena ρ,
+\emph{C\textsubscript{D}}, dan L konstan, Persamaan (4) dapat dibaca
+sebagai \emph{F\textsubscript{D}} = K w V², dengan K =
+½ρ\emph{C\textsubscript{D}} L yang konstan pada seluruh kombinasi.
+
+Dengan parameter yang ditetapkan, K = ½ρ\emph{C\textsubscript{D}}L =
+0,63945 kg/m². Karena itu, selama w dimasukkan dalam meter dan V dalam
+m/s, gaya dapat dihitung langsung melalui \emph{F\textsubscript{D}} =
+0,63945 wV². Bentuk ringkas ini hanya berlaku untuk nilai ρ,
+\emph{C\textsubscript{D}}, dan L yang dipertahankan dalam penelitian.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8602}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1066}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\emph{F\textsubscript{D}} = ½ \emph{ρ} \emph{C\textsubscript{D}}
+(\emph{wL}) \emph{V\textsuperscript{2}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+(4)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+}
+
+Untuk ρ, \emph{C\textsubscript{D}}, dan L yang tetap, gaya hambat
+berbanding lurus dengan lebar bilah. Untuk lebar yang tetap, gaya hambat
+berbanding lurus dengan kuadrat kecepatan angin. Oleh karena itu,
+kenaikan kecepatan tidak menghasilkan perubahan gaya hambat yang linear.
+
+\emph{\textbf{C. Asumsi dan batas model}}
+
+Model menggunakan ρ = 1,225 kg/m³ sebagai nilai acuan udara pada kondisi
+atmosfer standar permukaan laut {[}4{]}, panjang bilah L = 0,87 m, dan
+\emph{C\textsubscript{D}} = 1,2 sebagai asumsi tetap. Nilai
+\emph{C\textsubscript{D}} tersebut dipilih sebagai koefisien pendekatan
+untuk bidang datar yang menerima aliran secara normal; NASA memberikan
+nilai sekitar 1,28 untuk pelat datar dan menegaskan bahwa koefisien
+hambat berubah terhadap bentuk serta orientasi benda {[}2{]}. Dengan
+demikian, \emph{C\textsubscript{D}} = 1,2 bukan nilai terukur dari
+airfoil bilah turbin tertentu.
+
+Pemilihan \emph{C\textsubscript{D}} = 1,2 dimaksudkan sebagai nilai
+pendekatan untuk bidang datar yang dipasang normal terhadap aliran.
+Nilai ini dekat dengan angka sekitar 1,28 yang dicantumkan NASA untuk
+pelat datar, tetapi tidak identik dengan koefisien hambat bilah airfoil
+tertentu. Oleh karena itu, \emph{C\textsubscript{D}} diperlakukan
+sebagai asumsi tetap agar pengaruh V dan w dapat diisolasi. Pada benda
+nyata, \emph{C\textsubscript{D}} dapat berubah karena bentuk, orientasi,
+kekasaran permukaan, dan kondisi aliran, termasuk bilangan Reynolds.
+Karena viskositas dan karakteristik airfoil tidak dimodelkan secara
+rinci, perubahan \emph{C\textsubscript{D}} terhadap Reynolds tidak
+dihitung dalam paper ini.
+
+Asumsi lain adalah aliran seragam dan tunak, kecepatan yang digunakan
+sama dengan kecepatan relatif terhadap bidang referensi, serta lebar
+bilah tidak berubah sepanjang panjangnya. Model tidak menghitung gaya
+angkat, sudut serang, puntiran bilah, kecepatan tangensial akibat
+rotasi, induksi aksial, interaksi wake, maupun perubahan
+\emph{C\textsubscript{D}} terhadap bilangan Reynolds. Dengan batasan
+tersebut, hasil hanya menggambarkan gaya hambat pada model bidang satu
+bilah dan tidak boleh ditafsirkan sebagai beban total rotor HAWT yang
+sedang beroperasi.
+
+Asumsi orientasi tegak lurus berarti seluruh luas wL dipakai sebagai
+luas proyeksi. Jika sudut antara arah aliran dan normal bidang berubah,
+luas proyeksi tidak lagi sama dengan wL dan gaya perlu dihitung
+berdasarkan orientasi tersebut. Paper ini menetapkan sudut datang nol
+terhadap normal bidang agar hanya dua variabel bebas, V dan w, yang
+berubah. Kecepatan V juga dipakai sebagai kecepatan relatif udara
+terhadap bidang; tidak ada komponen kecepatan tangensial akibat putaran
+rotor.
+
+\textbf{III. METODOLOGI PENELITIAN}
+
+\emph{\textbf{A. Objek, variabel, dan rancangan simulasi}}
+
+Objek penelitian adalah model satu bilah HAWT yang direpresentasikan
+sebagai bidang persegi panjang dengan panjang tetap 0,87 m. Variabel
+bebas pertama adalah kecepatan angin V = 5, 7, dan 10 m/s. Variabel
+bebas kedua adalah lebar bilah w = 8, 10, dan 12 cm. Variabel terikat
+adalah gaya hambat \emph{F\textsubscript{D}}. Massa jenis udara,
+koefisien hambat, panjang bilah, dan asumsi orientasi aliran menjadi
+variabel kontrol.
+
+\textbf{TABEL I. VARIABEL PENELITIAN DAN RANCANGAN SIMULASI}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1905}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3124}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4649}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Jenis}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nilai/keterangan}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bebas 1 & Kecepatan angin, V & 5; 7; 10 m/s \\
+Bebas 2 & Lebar bilah, w & 8; 10; 12 cm \\
+Kontrol & Panjang bilah, L & 0,87 m \\
+Kontrol & Massa jenis udara, ρ & 1,225 kg/m³ \\
+Kontrol & Koefisien hambat, \emph{C\textsubscript{D}} & 1,2 (asumsi) \\
+Terikat & Gaya hambat, \emph{F\textsubscript{D}} & N \\
+\end{longtable}
+}
+
+Kombinasi rancangan ditunjukkan oleh pasangan (V,w), yaitu (5,8),
+(5,10), (5,12), (7,8), (7,10), (7,12), (10,8), (10,10), dan (10,12),
+dengan V dalam m/s dan w dalam cm. Pada analisis pengaruh kecepatan,
+lebar bilah dijaga tetap untuk setiap kurva. Pada analisis pengaruh
+lebar, kecepatan angin dijaga tetap untuk setiap kurva.
+
+Rancangan ini merupakan faktorial sederhana 3 × 3. Untuk membaca
+pengaruh satu variabel, variabel lainnya harus ditahan tetap: pengaruh V
+dibaca dengan membandingkan nilai pada w yang sama, sedangkan pengaruh w
+dibaca pada V yang sama. Urutan perhitungan setiap kombinasi adalah
+mengonversi w ke meter, menghitung \emph{A}\textsubscript{ref} = wL,
+menghitung tekanan dinamis q = ½ρV², lalu menghitung
+\emph{F\textsubscript{D}} =
+q\emph{C\textsubscript{D}A}\textsubscript{ref}. Dengan alur tersebut,
+perubahan hasil dapat ditelusuri langsung ke perubahan V atau w.
+
+\emph{\textbf{B. Parameter perhitungan}}
+
+Seluruh perhitungan menggunakan satuan SI. Panjang aktif L = 0,87 m
+diperoleh dari geometri rotor acuan dengan R = 1,00 m dan
+\emph{r\textsubscript{h}} = 0,13 m sebagaimana diturunkan pada Persamaan
+(2). Nilai L dipertahankan sebagai variabel kontrol agar penelitian
+berfokus pada pengaruh kecepatan angin dan lebar bidang. Nilai lebar 8,
+10, dan 12 cm dikonversi menjadi 0,08; 0,10; dan 0,12 m. Luas referensi
+yang diperoleh berturut-turut adalah 0,0696; 0,0870; dan 0,1044 m².
+Parameter dan statusnya dirangkum pada Tabel II.
+
+\textbf{TABEL II. PARAMETER DAN STATUS NILAI MODEL}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1602}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1755}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1526}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4806}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Parameter}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nilai}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Satuan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Status}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ρ & 1,225 & kg/m³ & Acuan atmosfer standar \\
+\emph{C\textsubscript{D}} & 1,2 & - & Asumsi model \\
+R & 1,00 & m & Jari-jari rotor acuan; dasar penentuan L \\
+\emph{r\textsubscript{h}} & 0,13 & m & Geometri hub acuan; dasar
+penentuan L \\
+L & 0,87 & m & Hasil R − \emph{r\textsubscript{h}}; kontrol \\
+w & 8; 10; 12 & cm & Variabel bebas \\
+V & 5; 7; 10 & m/s & Variabel bebas \\
+\emph{A}\textsubscript{ref} & 0,0696; 0,0870; 0,1044 & m² & Hasil w ×
+L \\
+\end{longtable}
+}
+
+\emph{\textbf{C. Implementasi Python--GNUplot}}
+
+Program Python menggunakan Tkinter untuk menyediakan dua kotak masukan,
+yaitu variasi kecepatan angin dan variasi lebar bilah. Nilai variasi
+dimasukkan dalam bentuk daftar yang dipisahkan koma. Setelah tombol
+simulasi dijalankan, Python membaca kedua daftar, membentuk sembilan
+kombinasi, menghitung \emph{A}\textsubscript{ref} dan
+\emph{F\textsubscript{D}}, kemudian menyimpan hasil dalam berkas CSV.
+GNUplot membaca data tersebut dan menghasilkan dua grafik: hubungan
+kecepatan angin terhadap gaya hambat dan hubungan lebar bilah terhadap
+gaya hambat. Dengan demikian, Python menangani antarmuka dan
+perhitungan, sedangkan GNUplot digunakan untuk visualisasi.
+
+Urutan algoritma perhitungan adalah sebagai berikut: (1) membaca daftar
+kecepatan V dan lebar w dari antarmuka; (2) memeriksa bahwa setiap nilai
+masukan bernilai positif dan satuan lebar dinyatakan jelas; (3)
+membentuk seluruh pasangan kombinasi V--w; (4) mengonversi setiap lebar
+dari sentimeter ke meter; (5) menghitung \emph{A}\textsubscript{ref} =
+wL, tekanan dinamis q = ½ρV², dan \emph{F\textsubscript{D}} =
+q\emph{C\textsubscript{D}A}\textsubscript{ref} untuk setiap pasangan;
+serta (6) menyusun hasil dalam tabel dan mengekspornya ke CSV. GNUplot
+kemudian membaca CSV untuk membuat grafik \emph{F\textsubscript{D}}
+terhadap V pada lebar tetap dan \emph{F\textsubscript{D}} terhadap w
+pada kecepatan tetap. Karena persamaan model bersifat aljabar, setiap
+kombinasi dihitung langsung tanpa integrasi waktu atau pemilihan time
+step.
+
+Agar keluaran dapat ditelusuri, tabel atau CSV hasil sekurang-kurangnya
+perlu memuat V (m/s), w (cm), w hasil konversi (m),
+\emph{A}\textsubscript{ref} (m²), q (Pa), dan \emph{F\textsubscript{D}}
+(N). Perhitungan internal sebaiknya mempertahankan presisi penuh dan
+pembulatan hanya diterapkan saat menampilkan tabel atau grafik.
+Pencatatan nilai masukan dan parameter tetap memungkinkan sembilan
+pasangan dihitung ulang dengan urutan dan kondisi yang sama. Deskripsi
+ini menjelaskan prosedur reproduksi yang diharapkan; bukti keterulangan
+penuh tetap memerlukan berkas program dan petunjuk README yang
+disertakan saat pengumpulan.
+
+\emph{\textbf{D. Verifikasi menggunakan MATLAB}}
+
+Verifikasi dilakukan dengan menghitung ulang Persamaan (4) di MATLAB
+menggunakan nilai parameter dan sembilan pasangan masukan yang sama
+seperti Python. Untuk setiap pasangan (V,w), hasil MATLAB dipasangkan
+dengan hasil Python pada kondisi yang identik. Gbr. 3 memperlihatkan
+keluaran MATLAB secara mandiri untuk variasi kecepatan, sedangkan Gbr. 5
+menampilkan perbandingan langsung data Python dan MATLAB pada sembilan
+kombinasi. Kesesuaian posisi garis dan penanda merupakan pemeriksaan
+visual terhadap implementasi persamaan, bukan bukti validasi terhadap
+pengukuran fisik.
+
+Pemeriksaan independen secara manual dapat dilakukan dengan memasukkan
+dua kondisi batas ke Persamaan (4). Untuk V = 5 m/s dan w = 0,08 m, q =
+½(1,225)(5²) = 15,3125 Pa dan \emph{A}\textsubscript{ref} = 0,0696 m²,
+sehingga \emph{F\textsubscript{D}} = (15,3125)(1,2)(0,0696) = 1,2789 N.
+Untuk V = 10 m/s dan w = 0,12 m, q = 61,25 Pa dan
+\emph{A}\textsubscript{ref} = 0,1044 m², sehingga
+\emph{F\textsubscript{D}} = (61,25)(1,2)(0,1044) = 7,6734 N. Kedua hasil
+tersebut memeriksa nilai minimum dan maksimum pada Tabel III melalui
+substitusi langsung, bukan melalui grafik.
+
+\textbf{IV. HASIL SIMULASI DAN PEMBAHASAN}
+
+\emph{\textbf{A. Hasil perhitungan sembilan kombinasi}}
+
+Perhitungan menggunakan Persamaan (4) menghasilkan sembilan nilai gaya
+hambat. Nilai terkecil diperoleh pada V = 5 m/s dan w = 8 cm, sedangkan
+nilai terbesar diperoleh pada V = 10 m/s dan w = 12 cm. Ringkasan hasil
+ditampilkan pada Tabel III.
+
+\textbf{TABEL III. HASIL PERHITUNGAN GAYA HAMBAT UNTUK SEMBILAN
+KOMBINASI}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1678}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1678}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3280}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3051}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{V (m/s)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{w (cm)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{A}\textsubscript{ref} \textbf{(m²)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{F\textsubscript{D}} \textbf{(N)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+5 & 8 & 0,0696 & 1,2789 \\
+5 & 10 & 0,0870 & 1,5986 \\
+5 & 12 & 0,1044 & 1,9184 \\
+7 & 8 & 0,0696 & 2,5066 \\
+7 & 10 & 0,0870 & 3,1333 \\
+7 & 12 & 0,1044 & 3,7600 \\
+10 & 8 & 0,0696 & 5,1156 \\
+10 & 10 & 0,0870 & 6,3945 \\
+10 & 12 & 0,1044 & 7,6734 \\
+\end{longtable}
+}
+
+\emph{\textbf{B. Hubungan kecepatan angin terhadap gaya hambat}}
+
+Grafik Python--GNUplot pada Gbr. 2 menunjukkan kenaikan gaya hambat
+ketika kecepatan angin meningkat dari 5 menjadi 10 m/s untuk seluruh
+variasi lebar. Pada setiap kurva, nilai gaya hambat bertambah secara
+nonlinier terhadap kecepatan karena Persamaan (4) memuat V². Pada
+kecepatan 10 m/s, gaya hambat untuk lebar 8, 10, dan 12 cm masing-masing
+sebesar 5,1156; 6,3945; dan 7,6734 N. Pada kecepatan 5 m/s, nilai untuk
+lebar yang sama adalah 1,2789; 1,5986; dan 1,9184 N.
+
+\includegraphics[width=3.2in,height=1.94286in]{./media/image2.png}
+
+Gbr. 2. Hubungan kecepatan angin terhadap gaya hambat hasil
+Python--GNUplot untuk lebar bilah 8, 10, dan 12 cm.
+
+Secara kuantitatif, peningkatan kecepatan dari 5 menjadi 10 m/s
+menyebabkan gaya hambat menjadi empat kali lipat pada lebar yang sama,
+atau meningkat 300\%. Hal ini sesuai dengan hubungan kuadrat V².
+Kenaikan dari 5 menjadi 7 m/s menghasilkan faktor 1,96, sedangkan
+kenaikan dari 7 menjadi 10 m/s menghasilkan faktor sekitar 2,0408.
+Perbedaan faktor tersebut muncul karena perubahan kecepatan tidak sama
+besar, sementara gaya hambat mengikuti kuadrat kecepatan.
+
+\emph{\textbf{C. Verifikasi hubungan kecepatan angin menggunakan
+MATLAB}}
+
+Gbr. 3 memperlihatkan hasil perhitungan ulang MATLAB terhadap variasi
+kecepatan angin. Ketiga kurva mewakili lebar 8, 10, dan 12 cm. Bentuk
+serta urutan kurva sejalan dengan Gbr. 2: lebar 12 cm selalu
+menghasilkan gaya hambat terbesar, diikuti 10 cm dan 8 cm. Pada setiap
+lebar, gaya hambat meningkat ketika kecepatan dinaikkan. Grafik MATLAB
+ini merupakan pemeriksaan ulang persamaan dan parameter yang sama;
+kecocokan visual tidak dengan sendirinya membuktikan akurasi terhadap
+pengukuran fisik.
+
+Gbr. 3 merupakan grafik keluaran MATLAB secara mandiri untuk variasi
+kecepatan angin; grafik ini bukan grafik tumpang tindih Python--MATLAB.
+Pemeriksaan perbandingan langsung dua program ditunjukkan pada Gbr. 5
+untuk sembilan pasangan variasi lebar dan kecepatan. Pemisahan ini
+penting agar pembaca dapat membedakan visualisasi hasil hitung ulang
+MATLAB dari grafik overlay yang benar-benar menampilkan dua sumber data.
+
+\includegraphics[width=3.2in,height=1.9989in]{./media/image3.png}
+
+Gbr. 3. Hasil perhitungan ulang MATLAB untuk hubungan kecepatan angin
+terhadap gaya hambat.
+
+\emph{\textbf{D. Hubungan lebar bilah terhadap gaya hambat}}
+
+Gbr. 4 menunjukkan bahwa gaya hambat meningkat seiring bertambahnya
+lebar bilah dari 8 menjadi 12 cm pada setiap kecepatan angin. Berbeda
+dengan variasi kecepatan, hubungan terhadap lebar bersifat linear pada
+model ini karena luas referensi \emph{A}\textsubscript{ref} = wL dan
+panjang L dijaga tetap. Pada V = 5 m/s, gaya hambat berubah dari 1,2789
+N pada lebar 8 cm menjadi 1,9184 N pada lebar 12 cm. Pada V = 10 m/s,
+perubahan yang sama menghasilkan kenaikan dari 5,1156 N menjadi 7,6734
+N.
+
+\includegraphics[width=3.2in,height=1.94286in]{./media/image4.png}
+
+Gbr. 4. Hubungan lebar bilah terhadap gaya hambat hasil Python--GNUplot
+untuk kecepatan angin 5, 7, dan 10 m/s.
+
+Pada kecepatan tetap, peningkatan lebar dari 8 menjadi 10 cm menaikkan
+gaya hambat sebesar 25\%, sedangkan peningkatan dari 10 menjadi 12 cm
+menaikkan gaya hambat sebesar 20\%. Secara keseluruhan, perubahan lebar
+dari 8 menjadi 12 cm menghasilkan kenaikan gaya hambat sebesar 50\%.
+Persentase tersebut sama pada ketiga kecepatan karena lebar muncul
+secara linear dalam Persamaan (4).
+
+\emph{\textbf{E. Verifikasi hubungan lebar bilah menggunakan MATLAB}}
+
+Gbr. 5 menampilkan grafik hasil verifikasi MATLAB untuk variasi lebar
+bilah. Pada gambar tersebut, garis menunjukkan hasil MATLAB dan penanda
+lingkaran menunjukkan data Python untuk kecepatan 5, 7, dan 10 m/s.
+Kedua seri tampak berimpit pada ketiga titik lebar, yaitu 8, 10, dan 12
+cm. Kesesuaian visual ini mendukung bahwa kedua program menerapkan
+persamaan dan parameter secara konsisten untuk sembilan kombinasi yang
+diuji.
+
+Pada Gbr. 5, tiap kelompok penanda merepresentasikan pasangan (V,w) yang
+sama pada kedua program. Kesesuaian posisi garis dan penanda menunjukkan
+bahwa hasil perhitungan Python dan MATLAB konsisten secara visual pada
+sembilan kombinasi. Untuk verifikasi numerik yang lebih kuat.
+
+\includegraphics[width=3.2in,height=1.99673in]{./media/image5.png}
+
+Gbr. 5. Perbandingan hasil MATLAB dan data Python untuk hubungan lebar
+bilah terhadap gaya hambat.
+
+\emph{\textbf{F. Analisis umum dan batas validasi}}
+
+Kedua kelompok grafik menunjukkan bahwa dalam model ini kecepatan angin
+memberikan pengaruh kuadrat, sedangkan lebar bilah memberikan pengaruh
+linear. Gaya hambat terbesar adalah 7,6734 N pada V = 10 m/s dan w = 12
+cm, yaitu enam kali gaya terendah 1,2789 N pada V = 5 m/s dan w = 8 cm.
+
+Rasio enam kali tersebut mengikuti Persamaan (4): kenaikan V dari 5
+menjadi 10 m/s menggandakan kecepatan sehingga faktor V² menjadi empat
+kali, sedangkan kenaikan w dari 8 menjadi 12 cm memberi faktor 1,5. Jika
+kedua perubahan dilakukan bersama, faktor gaya menjadi 4 × 1,5 = 6.
+Hasil ini sesuai dengan nilai pada Tabel III.
+
+Perbandingan Python dan MATLAB merupakan verifikasi komputasional
+terhadap implementasi persamaan yang sama. Gbr. 5 secara eksplisit
+menumpangtindihkan data Python dan hasil MATLAB, sedangkan Gbr. 3
+memperlihatkan kurva perhitungan ulang MATLAB yang mengikuti pola Gbr.
+2. Selain itu, dua program yang menggunakan persamaan dan parameter sama
+hanya memeriksa konsistensi perhitungan, bukan membuktikan bahwa model
+cocok dengan gaya hambat bilah nyata.
+
+Tabel IV merangkum rasio perubahan tersebut. Perbedaan skala pengaruh
+terjadi karena kecepatan muncul sebagai kuadrat, sedangkan lebar muncul
+secara linear dalam Persamaan (4).
+
+\textbf{TABEL IV. RINGKASAN RASIO PERUBAHAN GAYA HAMBAT}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1983}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2670}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2594}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2441}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Rentang perubahan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Rasio F akhir/F awal}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Perubahan} \emph{F\textsubscript{D}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kecepatan angin & 5 → 10 m/s & 4,00 & +300\% \\
+Lebar bilah & 8 → 12 cm & 1,50 & +50\% \\
+\end{longtable}
+}
+
+Pada rentang pengujian, kenaikan kecepatan menghasilkan perubahan gaya
+yang lebih besar daripada kenaikan lebar. Kesimpulan ini hanya berlaku
+selama panjang, koefisien hambat, dan orientasi bidang dipertahankan
+tetap.
+
+Batas model meliputi pendekatan satu bilah sebagai bidang persegi
+panjang, lebar seragam, panjang tetap, koefisien hambat konstan, serta
+aliran tegak lurus dan seragam. Bilah HAWT nyata memiliki profil
+airfoil, puntiran dan perubahan lebar; kecepatan relatif serta koefisien
+angkat dan hambatnya berubah terhadap posisi radial dan sudut serang.
+Karena itu, hasil tidak dapat langsung digunakan untuk memprediksi beban
+total rotor atau memilih desain turbin komersial.
+
+Nilai F\_D pada tabel adalah gaya hambat pada satu bidang referensi,
+bukan jumlah gaya seluruh bilah, gaya total rotor, atau torsi poros.
+Perhitungan torsi rotor memerlukan distribusi gaya sepanjang radius dan
+lengan momen terhadap sumbu putar, yang tidak dimodelkan di sini.
+
+V. KAITAN INSTRUMENTASI DAN IMPLEMENTASI PERANGKAT LUNAK
+
+\emph{\textbf{A. Rantai pengukuran yang diusulkan}}
+
+Untuk menguji model secara fisik, pengujian dapat dilakukan pada saluran
+angin dengan bidang bilah contoh dipasang tegak lurus terhadap aliran.
+Anemometer ditempatkan di hulu bidang uji untuk mengukur kecepatan udara
+sebelum aliran terganggu oleh model. Bidang dipasang pada dudukan kaku
+yang terhubung ke load cell atau force transducer searah gaya hambat.
+Sinyal sensor diteruskan ke pengondisi sinyal dan sistem akuisisi data
+(DAQ), kemudian direkam bersama nilai kecepatan angin. Rantai ini
+menghubungkan besaran masukan V dengan keluaran gaya
+\emph{F\textsubscript{D}} yang dihitung dalam model.
+
+Rentang sensor gaya harus mencakup nilai maksimum prediksi model, yaitu
+7,6734 N, disertai margin yang sesuai terhadap beban lebih dan gaya
+parasit dari dudukan. Sebagai target rancangan awal, resolusi sekitar
+0,01 N atau lebih baik akan cukup halus dibandingkan rentang keluaran
+model; angka ini adalah kebutuhan spesifikasi yang diusulkan, bukan
+spesifikasi alat yang telah digunakan. Anemometer perlu memiliki rentang
+kerja yang mencakup 5--10 m/s dan ketidakpastian yang diketahui. Sebelum
+pengujian, load cell perlu di-nol-kan dan dikalibrasi menggunakan gaya
+acuan yang diketahui, misalnya beban bermassa m dengan F = mg.
+
+Sumber bias yang perlu diperiksa meliputi ketidaklurusan bidang terhadap
+aliran, turbulensi dan ketidakseragaman kecepatan pada bidang uji, gaya
+hambat dudukan, getaran, drift nol sensor, serta kalibrasi load cell.
+Dudukan kosong perlu diuji untuk mengetahui gaya parasit yang kemudian
+dikoreksi. Pengukuran dapat diulang pada setiap kombinasi dan dilaporkan
+sebagai nilai rata-rata beserta sebarannya. Rancangan instrumentasi ini
+merupakan usulan validasi eksperimen; paper ini belum melaporkan
+pengukuran fisik.
+
+Ketidakpastian kecepatan perlu mendapat perhatian khusus karena gaya
+hambat berbanding dengan V². Untuk ketidakpastian relatif kecil dan
+saling bebas, pendekatan propagasi ketidakpastian model adalah
+\emph{u\textsubscript{r}}(\emph{F\textsubscript{D}}) ≈
+√{[}(\emph{u\textsubscript{r}}(ρ))² +
+(\emph{u\textsubscript{r}}(\emph{C\textsubscript{D}}))² +
+(\emph{u\textsubscript{r}}(\emph{A}\textsubscript{ref}))² +
+(2\emph{u\textsubscript{r}}(V))²{]}. Persamaan ini menunjukkan bahwa
+kontribusi relatif ketidakpastian kecepatan muncul dengan faktor dua.
+Ketidakpastian \emph{C\textsubscript{D}} pada model nyata dapat menjadi
+sumber dominan dan tidak dapat dihilangkan hanya dengan meningkatkan
+resolusi sensor.
+
+\includegraphics[width=4.947in,height=1.62084in]{./media/image6.png}
+
+Gbr. 6. Rantai pengukuran yang diusulkan untuk validasi gaya hambat pada
+bidang satu bilah.
+
+\textbf{B. Antarmuka dan alur komputasi}
+
+Antarmuka Tkinter menyediakan dua kotak masukan yang masing-masing
+menampung daftar variasi kecepatan angin dan lebar bilah. Pengguna dapat
+mengubah daftar nilai tanpa mengubah persamaan di dalam program. Setelah
+simulasi dijalankan, Python menghitung luas referensi dan gaya hambat
+untuk seluruh kombinasi, menampilkan tabel hasil, serta mengekspor data
+ke CSV. Dua berkas data kemudian dibaca GNUplot untuk menghasilkan
+grafik hubungan kecepatan angin terhadap gaya hambat dan lebar bilah
+terhadap gaya hambat.
+
+Agar hasil mudah diperiksa, setiap baris keluaran sebaiknya memuat
+sekurang-kurangnya V (m/s), w (cm dan/atau m),
+\emph{A}\textsubscript{ref} (m²), serta \emph{F\textsubscript{D}} (N).
+Penggunaan satuan dan urutan pasangan kombinasi harus konsisten antara
+CSV, grafik, dan tabel paper. Untuk mencegah salah masukan, daftar nilai
+harus diperiksa agar seluruh nilai positif dan satuan lebar tidak
+tertukar antara sentimeter dan meter. Langkah validasi masukan ini
+merupakan persyaratan keterulangan yang perlu dipastikan pada program
+yang diserahkan.
+
+\textbf{C. Verifikasi dan keterulangan}
+
+MATLAB menghitung ulang Persamaan (4) dengan nilai ρ,
+\emph{C\textsubscript{D}}, L, daftar V, dan daftar w yang sama seperti
+Python. Karena persamaan model bersifat aljabar dan tidak melibatkan
+integrasi waktu, uji konvergensi terhadap time step tidak relevan untuk
+penelitian ini. Pemeriksaan yang sesuai adalah substitusi manual pada
+kondisi batas, perbandingan seluruh sembilan pasangan keluaran
+Python--MATLAB.
+
+\textbf{VI. KESIMPULAN}
+
+Simulasi persamaan drag pada model bidang satu bilah HAWT menunjukkan
+bahwa gaya hambat meningkat ketika kecepatan angin dan lebar bilah
+diperbesar. Untuk panjang bidang 0,87 m, massa jenis udara 1,225 kg/m³,
+dan koefisien hambat asumsi 1,2, gaya hambat berada pada rentang
+1,2789--7,6734 N untuk sembilan kombinasi. Pada lebar tetap, kenaikan
+kecepatan dari 5 menjadi 10 m/s meningkatkan gaya hambat empat kali
+lipat atau 300\%. Pada kecepatan tetap, peningkatan lebar dari 8 menjadi
+12 cm meningkatkan gaya hambat 1,5 kali atau 50\%.
+
+Pemeriksaan substitusi manual pada kondisi minimum dan maksimum serta
+perbandingan grafik MATLAB menunjukkan konsistensi perhitungan dengan
+persamaan yang sama. Uji konvergensi time step tidak relevan untuk model
+aljabar ini. Dengan demikian, hasil merupakan verifikasi komputasional,
+bukan validasi eksperimental terhadap bilah nyata.
+
+Dalam rentang parameter yang diuji, kecepatan angin memiliki pengaruh
+lebih besar daripada lebar bilah karena hubungan kuadrat V². Namun,
+hasil model satu bidang tidak cukup untuk menentukan lebar bilah turbin
+komersial. Rekomendasi desain memerlukan pengujian dengan geometri
+airfoil, distribusi lebar radial, sudut serang, kecepatan relatif akibat
+rotasi, dan pengukuran gaya yang sesuai.
+
+\newpage
+\textbf{DAFTAR PUSTAKA}
+
+\begin{quote}
+{[}1{]} NASA Glenn Research Center, ``Drag Equation,'' Beginner's Guide
+to Aeronautics. {[}Online{]}. Available:
+https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/.
+Accessed: Dec. 15, 2026.
+
+{[}2{]} NASA Glenn Research Center, ``Shape Effects on Drag,''
+Beginner's Guide to Aeronautics. {[}Online{]}. Available:
+https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/.
+Accessed: Dec. 15, 2026.
+
+{[}3{]} H. Muhsen, W. Al-Kouz, and W. Khan, ``Small Wind Turbine Blade
+Design and Optimization,'' Symmetry, vol. 12, no. 1, Art. no. 18, 2020,
+doi: 10.3390/sym12010018.
+
+{[}4{]} U.S. Government, U.S. Standard Atmosphere, 1976. Washington, DC:
+U.S. Government Printing Office, 1976.
+\end{quote}
+
+\end{document}
